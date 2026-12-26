@@ -3,121 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文章 · AGWOLF // 小夜的小站</title>
-  <meta name="description" content="小夜的文章列表：C 语言模板、折腾记录与随笔。">
-  <meta name="theme-color" content="#1a0b33">
+  <title>文章 - AGWOLF</title>
+  <meta name="description" content="AGWOLF 的文章列表。">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AGWOLF // 小夜的小站">
-  <meta property="og:title" content="文章 · AGWOLF // 小夜的小站">
-  <meta property="og:description" content="小夜的文章列表：C 语言模板、折腾记录与随笔。">
+  <meta property="og:title" content="文章 - AGWOLF">
+  <meta property="og:description" content="AGWOLF 的文章列表。">
   <meta property="og:url" content="https://agwolf.top/posts.html">
   <meta property="og:image" content="https://agwolf.top/image/banner.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('agwolf-theme');
-        if (!t) {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span><i class="led" aria-hidden="true"></i>AGWOLF.SYS — 银狼主题个人站</span>
-      <span class="topbar-right">agwolf.top</span>
-    </div>
-  </div>
-
-  <header class="masthead">
-    <div class="masthead-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-icon" src="image/favicon.svg" alt="" width="34" height="34">
-        <span class="brand-name" data-text="AGWOLF">AGWOLF</span>
-        <span class="brand-tag">小夜的赛博小站</span>
+  <div class="page">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">
+        <span class="logo-text">AGWOLF</span>
       </a>
-      <div class="header-actions">
-        <button class="btn btn-small" id="themeToggle" type="button" aria-label="切换亮暗主题">☾ 暗色</button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav class="side-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="posts.html" class="active" aria-current="page">文章</a></li>
+        </ul>
+      </nav>
+      <div class="side-section">
+        <h2>Links</h2>
+        <ul class="side-links">
+          <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
       </div>
-    </div>
-    <nav class="nav" id="menu" aria-label="主导航">
-      <ul class="nav-links">
-        <li><a href="index.html">首页</a></li>
-        <li><a href="posts.html" class="active" aria-current="page">文章</a></li>
-        <li><a href="about.html">关于</a></li>
-        <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
-      </ul>
-    </nav>
-  </header>
+      <p class="side-foot">agwolf.top</p>
+    </aside>
 
-  <div class="page-head">
-    <div class="page-head-inner">
-      <p class="breadcrumb"><a href="index.html">首页</a> / 文章</p>
-      <h1>文章</h1>
-      <p class="page-desc">学习笔记、折腾记录和随笔。</p>
+    <div class="content">
+      <main id="main">
+        <h1 class="page-title">文章</h1>
+        <ul class="post-list">
+          <li>
+            <time class="post-date" datetime="2026-08-20">2026-08-20</time>
+            <a class="post-title" href="posts/c-templates.html">常用的C语言模板</a>
+            <p class="post-excerpt">手写哈希表、手写堆、快排、二分查找等常用 C 语言模板合集。</p>
+          </li>
+          <!-- 添加新文章：复制上面整个 <li>，修改日期、标题、链接和简介 -->
+        </ul>
+      </main>
+      <footer class="footer">
+        <p>© 2026 AGWOLF · agwolf.top · Powered by GitHub Pages</p>
+        <p>本站与米哈游 / HoYoverse 无关，相关图片版权归其权利人所有。</p>
+      </footer>
     </div>
   </div>
-
-  <main id="main">
-    <div class="container">
-      <div class="layout single">
-        <div class="main-col">
-          <section class="panel">
-            <div class="panel-head">
-              <h2 class="panel-title">文章列表</h2>
-              <span class="panel-meta">2 篇</span>
-            </div>
-            <div class="panel-body">
-              <article class="post-item">
-                <time class="post-date" datetime="2026-12-27">2026-12-27</time>
-                <h3 class="post-title"><a href="posts/site-rebuild.html">agwolf.top 上线：银狼主题重构记录</a></h3>
-                <p class="post-excerpt">小站搬到新域名 agwolf.top，同时把整个界面重做成了经典 Windows Update 风格，再配上银狼的紫、青、银配色。</p>
-                <div class="tags">
-                  <span class="tag">站点</span>
-                  <span class="tag">重构</span>
-                </div>
-              </article>
-
-              <article class="post-item">
-                <time class="post-date" datetime="2026-08-20">2026-08-20</time>
-                <h3 class="post-title"><a href="posts/c-templates.html">常用的C语言模板</a></h3>
-                <p class="post-excerpt">手写哈希表、手写堆、快排、二分查找等常用 C 语言模板合集。</p>
-                <div class="tags">
-                  <span class="tag">C</span>
-                  <span class="tag">算法</span>
-                </div>
-              </article>
-
-              <!-- 添加新文章：复制上面一个 <article class="post-item"> 整块，修改日期、标题、链接和简介 -->
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <p class="footer-links">
-        <a href="index.html">首页</a>·<a href="posts.html">文章</a>·<a href="about.html">关于</a>·<a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub</a>
-      </p>
-      <p>© 2026 小夜 · agwolf.top · Powered by GitHub Pages</p>
-      <p class="footer-note">本站为个人兴趣小站，与米哈游 / HoYoverse 无关；《崩坏：星穹铁道》及银狼相关版权归其权利人所有。</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

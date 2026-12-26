@@ -3,91 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 · 页面不存在 · AGWOLF // 小夜的小站</title>
-  <meta name="description" content="404，你要找的页面不存在。">
+  <title>404 - AGWOLF</title>
+  <meta name="description" content="404，页面不存在。">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1a0b33">
   <link rel="icon" href="/image/favicon.svg" type="image/svg+xml">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('agwolf-theme');
-        if (!t) {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <div class="scanlines" aria-hidden="true"></div>
+  <div class="page">
+    <aside class="sidebar">
+      <a class="logo" href="/index.html">
+        <span class="logo-text">AGWOLF</span>
+      </a>
+      <nav class="side-nav" aria-label="主导航">
+        <ul>
+          <li><a href="/index.html">首页</a></li>
+          <li><a href="/posts.html">文章</a></li>
+        </ul>
+      </nav>
+      <div class="side-section">
+        <h2>Links</h2>
+        <ul class="side-links">
+          <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </div>
+      <p class="side-foot">agwolf.top</p>
+    </aside>
 
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span><i class="led" aria-hidden="true"></i>AGWOLF.SYS — 银狼主题个人站</span>
-      <span class="topbar-right">agwolf.top</span>
+    <div class="content">
+      <main id="main">
+        <div class="not-found">
+          <h1 class="page-title">404 — 页面不存在</h1>
+          <p>你要访问的页面可能已被删除、改名，或者从未存在过。</p>
+          <p><a href="/index.html">← 回到首页</a>　<a href="/posts.html">文章列表</a></p>
+        </div>
+      </main>
+      <footer class="footer">
+        <p>© 2026 AGWOLF · agwolf.top · Powered by GitHub Pages</p>
+        <p>本站与米哈游 / HoYoverse 无关，相关图片版权归其权利人所有。</p>
+      </footer>
     </div>
   </div>
-
-  <header class="masthead">
-    <div class="masthead-inner">
-      <a class="brand" href="/index.html">
-        <img class="brand-icon" src="/image/favicon.svg" alt="" width="34" height="34">
-        <span class="brand-name" data-text="AGWOLF">AGWOLF</span>
-        <span class="brand-tag">小夜的赛博小站</span>
-      </a>
-      <div class="header-actions">
-        <button class="btn btn-small" id="themeToggle" type="button" aria-label="切换亮暗主题">☾ 暗色</button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">☰</button>
-      </div>
-    </div>
-    <nav class="nav" id="menu" aria-label="主导航">
-      <ul class="nav-links">
-        <li><a href="/index.html">首页</a></li>
-        <li><a href="/posts.html">文章</a></li>
-        <li><a href="/about.html">关于</a></li>
-        <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <div class="error-wrap">
-      <div class="xp-dialog" role="alertdialog" aria-labelledby="errTitle" aria-describedby="errDesc">
-        <div class="xp-dialog-title">
-          <span id="errTitle">agwolf.top — 找不到页面</span>
-          <span class="x" aria-hidden="true">✕</span>
-        </div>
-        <div class="xp-dialog-body">
-          <div class="xp-dialog-icon" aria-hidden="true">✕</div>
-          <div>
-            <h1 class="xp-dialog-heading">404 · 页面不存在</h1>
-            <p id="errDesc">你要访问的页面可能已经被删除、改名，或者从来就不存在。检查一下地址有没有打错吧。</p>
-          </div>
-        </div>
-        <div class="xp-dialog-actions">
-          <a class="btn btn-primary" href="/index.html">回到首页</a>
-          <a class="btn" href="/posts.html">看看文章</a>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <p class="footer-links">
-        <a href="/index.html">首页</a>·<a href="/posts.html">文章</a>·<a href="/about.html">关于</a>·<a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub</a>
-      </p>
-      <p>© 2026 小夜 · agwolf.top · Powered by GitHub Pages</p>
-      <p class="footer-note">本站为个人兴趣小站，与米哈游 / HoYoverse 无关；《崩坏：星穹铁道》及银狼相关版权归其权利人所有。</p>
-    </div>
-  </footer>
-
-  <script src="/script.js"></script>
 </body>
 </html>
