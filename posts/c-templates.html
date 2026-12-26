@@ -1,38 +1,85 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>常用的C语言模板 - 小夜的博客</title>
-  <link rel="stylesheet" href="../style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常用的C语言模板 · AGWOLF // 小夜的小站</title>
+  <meta name="description" content="手写哈希表、手写堆、快速排序、二分查找等常用 C 语言模板合集。">
+  <meta name="theme-color" content="#1a0b33">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AGWOLF // 小夜的小站">
+  <meta property="og:title" content="常用的C语言模板">
+  <meta property="og:description" content="手写哈希表、手写堆、快速排序、二分查找等常用 C 语言模板合集。">
+  <meta property="og:url" content="https://agwolf.top/posts/c-templates.html">
+  <meta property="og:image" content="https://agwolf.top/image/banner.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agwolf-theme');
+        if (!t) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
   <!-- 语法高亮 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
   <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scanlines" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <nav class="nav-inner">
-      <a href="../index.html" class="brand">小夜的小站</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span><i class="led" aria-hidden="true"></i>AGWOLF.SYS — 银狼主题个人站</span>
+      <span class="topbar-right">agwolf.top</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../image/favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name" data-text="AGWOLF">AGWOLF</span>
+        <span class="brand-tag">小夜的赛博小站</span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-small" id="themeToggle" type="button" aria-label="切换亮暗主题">☾ 暗色</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">☰</button>
+      </div>
+    </div>
+    <nav class="nav" id="menu" aria-label="主导航">
       <ul class="nav-links">
         <li><a href="../index.html">首页</a></li>
-        <li><a href="../about.html">About</a></li>
-        <li><a href="../posts.html" class="active">文章</a></li>
+        <li><a href="../posts.html" class="active" aria-current="page">文章</a></li>
+        <li><a href="../about.html">关于</a></li>
+        <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
       </ul>
-      <button class="menu-toggle" aria-label="菜单">☰</button>
     </nav>
   </header>
 
-  <div class="content-wrap">
-    <article class="container article">
-      <h1 class="article-title">常用的C语言模板</h1>
-      <div class="article-meta">2026-08-20</div>
+  <main id="main">
+    <div class="container">
+      <article class="panel article">
+        <p class="breadcrumb"><a href="../index.html">首页</a> / <a href="../posts.html">文章</a> / 正文</p>
+        <h1 class="article-title">常用的C语言模板</h1>
+        <div class="article-meta">
+          <span>发布于 2026-08-20</span>
+          <span>标签：算法、C</span>
+        </div>
 
-      <div class="article-body">
-        <p>这篇记录一些算法竞赛和刷题中常用的 C 语言手写模板，包括哈希表、堆、快速排序和二分查找。方便之后随时查阅和复制。</p>
+        <div class="article-body">
+          <p>这篇记录一些算法竞赛和刷题中常用的 C 语言手写模板，包括哈希表、堆、快速排序和二分查找。方便之后随时查阅和复制。</p>
 
-        <h2>1. 手写哈希表</h2>
-        <p>使用「开放寻址法」实现的整数哈希表，适合整数键值对的快速存取。</p>
+          <h2>1. 手写哈希表</h2>
+          <p>使用「开放寻址法」实现的整数哈希表，适合整数键值对的快速存取。</p>
 
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
@@ -70,8 +117,8 @@ int main() {
     return 0;
 }</code></pre>
 
-        <h2>2. 手写堆（小根堆）</h2>
-        <p>数组实现的小根堆，支持插入和弹出最小值。</p>
+          <h2>2. 手写堆（小根堆）</h2>
+          <p>数组实现的小根堆，支持插入和弹出最小值。</p>
 
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -119,8 +166,8 @@ int main() {
     return 0;
 }</code></pre>
 
-        <h2>3. 快速排序</h2>
-        <p>标准快排模板，以中间元素为基准，hoare 风格分区。</p>
+          <h2>3. 快速排序</h2>
+          <p>标准快排模板，以中间元素为基准，hoare 风格分区。</p>
 
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -149,8 +196,8 @@ int main() {
     return 0;
 }</code></pre>
 
-        <h2>4. 二分查找</h2>
-        <p>两种常用模板：查找左边界（第一个大于等于 target 的位置）和右边界（最后一个小于等于 target 的位置）。</p>
+          <h2>4. 二分查找</h2>
+          <p>两种常用模板：查找左边界（第一个大于等于 target 的位置）和右边界（最后一个小于等于 target 的位置）。</p>
 
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -184,16 +231,23 @@ int main() {
     return 0;
 }</code></pre>
 
-        <p>以上就是目前整理的几个常用模板。</p>
-      </div>
+          <p>以上就是目前整理的几个常用模板。</p>
+        </div>
 
-      <a href="../posts.html" class="back-link">← 返回文章列表</a>
-    </article>
+        <a class="back-link" href="../posts.html">← 返回文章列表</a>
+      </article>
+    </div>
+  </main>
 
-    <footer class="footer">
-      <p>© 2026 小夜 · Powered by GitHub Pages</p>
-    </footer>
-  </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-links">
+        <a href="../index.html">首页</a>·<a href="../posts.html">文章</a>·<a href="../about.html">关于</a>·<a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p>© 2026 小夜 · agwolf.top · Powered by GitHub Pages</p>
+      <p class="footer-note">本站为个人兴趣小站，与米哈游 / HoYoverse 无关；《崩坏：星穹铁道》及银狼相关版权归其权利人所有。</p>
+    </div>
+  </footer>
 
   <script src="../script.js"></script>
   <script>hljs.highlightAll();</script>

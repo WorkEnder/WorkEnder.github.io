@@ -1,62 +1,193 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小夜的博客</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGWOLF // 小夜的小站</title>
+  <meta name="description" content="小夜的小站 — 编程笔记、折腾记录与日常随笔。银狼主题 + 经典 Windows 界面风格的个人博客。">
+  <meta name="theme-color" content="#1a0b33">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AGWOLF // 小夜的小站">
+  <meta property="og:title" content="AGWOLF // 小夜的小站">
+  <meta property="og:description" content="小夜的小站 — 编程笔记、折腾记录与日常随笔。">
+  <meta property="og:url" content="https://agwolf.top/">
+  <meta property="og:image" content="https://agwolf.top/image/banner.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agwolf-theme');
+        if (!t) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scanlines" aria-hidden="true"></div>
 
-  <!-- 背景大图（占 60% 屏，固定） -->
-  <div class="banner-bg"></div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span><i class="led" aria-hidden="true"></i>AGWOLF.SYS — 银狼主题个人站</span>
+      <span class="topbar-right">agwolf.top</span>
+    </div>
+  </div>
 
-  <!-- 顶部导航栏（贴边长方形） -->
-  <header class="navbar">
-    <nav class="nav-inner">
-      <a href="index.html" class="brand">小夜的小站</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="image/favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name" data-text="AGWOLF">AGWOLF</span>
+        <span class="brand-tag">小夜的赛博小站</span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-small" id="themeToggle" type="button" aria-label="切换亮暗主题">☾ 暗色</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">☰</button>
+      </div>
+    </div>
+    <nav class="nav" id="menu" aria-label="主导航">
       <ul class="nav-links">
-        <li><a href="index.html" class="active">首页</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="index.html" class="active" aria-current="page">首页</a></li>
         <li><a href="posts.html">文章</a></li>
+        <li><a href="about.html">关于</a></li>
+        <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
       </ul>
-      <button class="menu-toggle" aria-label="菜单">☰</button>
     </nav>
   </header>
 
-  <!-- 灰色内容区（波浪顶部，跟随滚动） -->
-  <div class="content-wrap has-banner">
-    <!-- 波浪形顶部装饰 -->
-    <div class="wave-wrap" aria-hidden="true">
-      <svg class="wave wave-front" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,80 C360,150 1080,0 1440,80 L1440,120 L0,120 Z" />
-      </svg>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">SILVER WOLF THEME · 银狼主题</p>
+        <h1 class="hero-title">你好，我是<span>小夜</span></h1>
+        <p class="hero-desc">欢迎来到我的个人小站。这里记录编程笔记、折腾记录和一些日常随笔；界面借用了 Windows 经典更新的复古味道，再混一点银狼的赛博风格。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="posts.html">▸ 浏览文章</a>
+          <a class="btn" href="about.html">关于我</a>
+          <a class="btn" href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="image/hero-sw.webp" alt="《崩坏：星穹铁道》角色银狼" width="760" height="760">
+      </div>
     </div>
+  </section>
 
-    <main class="container">
-      <div class="card profile-card">
-        <div class="avatar">
-          <img src="images/avatar.jpg" alt="头像" />
+  <main id="main">
+    <div class="container">
+      <div class="layout">
+        <div class="main-col">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">欢迎来到 AGWOLF</h2>
+              <span class="panel-meta">// WELCOME</span>
+            </div>
+            <div class="panel-body">
+              <p>这里是小夜的个人网站，域名为 <strong>agwolf.top</strong>。我会把学习笔记、编程模板、硬件折腾和日常随笔都放在这里。</p>
+              <p>网站采用纯静态页面编写，托管在 GitHub Pages 上，不需要任何构建工具，打开就能看。</p>
+              <div class="tags">
+                <span class="tag">C / C++</span>
+                <span class="tag">Arduino / ESP32</span>
+                <span class="tag">复古界面</span>
+                <span class="tag">银狼</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">最新文章</h2>
+              <span class="panel-meta"><a href="posts.html">全部文章 →</a></span>
+            </div>
+            <div class="panel-body">
+              <article class="post-item">
+                <time class="post-date" datetime="2026-12-27">2026-12-27</time>
+                <h3 class="post-title"><a href="posts/site-rebuild.html">agwolf.top 上线：银狼主题重构记录</a></h3>
+                <p class="post-excerpt">小站搬到新域名 agwolf.top，同时把整个界面重做成了经典 Windows Update 风格，再配上银狼的紫、青、银配色。</p>
+                <div class="tags">
+                  <span class="tag">站点</span>
+                  <span class="tag">重构</span>
+                </div>
+              </article>
+              <article class="post-item">
+                <time class="post-date" datetime="2026-08-20">2026-08-20</time>
+                <h3 class="post-title"><a href="posts/c-templates.html">常用的C语言模板</a></h3>
+                <p class="post-excerpt">手写哈希表、手写堆、快排、二分查找等常用 C 语言模板合集。</p>
+                <div class="tags">
+                  <span class="tag">C</span>
+                  <span class="tag">算法</span>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
-        <div class="intro">
-          <h1>你好，我是小夜 👋</h1>
-          <p>
-            这里是我的自我介绍，可以简单写写自己是谁、喜欢做什么、
-            这个博客会分享什么内容等等。
-          </p>
-        </div>
-      </div>
 
-      <div class="card">
-        <h2>最新文章</h2>
-        <p>文章卡片会展示在这里，后续可以继续添加。</p>
-      </div>
-    </main>
+        <aside class="sidebar" aria-label="侧边栏">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">站点信息</h2>
+            </div>
+            <div class="panel-body">
+              <ul class="info-list">
+                <li><span class="k">域名</span><span class="v">agwolf.top</span></li>
+                <li><span class="k">站长</span><span class="v">小夜</span></li>
+                <li><span class="k">托管</span><span class="v">GitHub Pages</span></li>
+                <li><span class="k">主题</span><span class="v">Silver Wolf</span></li>
+                <li><span class="k">更新</span><span class="v">2026-12-27</span></li>
+              </ul>
+            </div>
+          </section>
 
-    <footer class="footer">
-      <p>© 2026 小夜 · Powered by GitHub Pages</p>
-    </footer>
-  </div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">银狼档案</h2>
+              <span class="panel-meta">SW-999</span>
+            </div>
+            <div class="panel-body">
+              <img class="sw-art" src="image/keyart.webp" alt="银狼 LV.999 主视觉" width="500" height="602" loading="lazy">
+              <p class="sw-quote">「星核猎手」的成员，骇客高手。</p>
+              <div class="tags">
+                <span class="tag">星核猎手</span>
+                <span class="tag">骇客</span>
+                <span class="tag">量子</span>
+                <span class="tag">虚无</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">链接</h2>
+            </div>
+            <div class="panel-body">
+              <ul class="side-links">
+                <li><a href="posts.html">文章列表</a></li>
+                <li><a href="about.html">关于本站</a></li>
+                <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub：WorkEnder ↗</a></li>
+              </ul>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-links">
+        <a href="index.html">首页</a>·<a href="posts.html">文章</a>·<a href="about.html">关于</a>·<a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p>© 2026 小夜 · agwolf.top · Powered by GitHub Pages</p>
+      <p class="footer-note">本站为个人兴趣小站，与米哈游 / HoYoverse 无关；《崩坏：星穹铁道》及银狼相关版权归其权利人所有。</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
