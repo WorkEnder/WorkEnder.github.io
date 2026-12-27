@@ -18,13 +18,12 @@ WorkEnder 的小站，纯静态 HTML / CSS，托管在 GitHub Pages，自定义�
 ├── image/
 │   └── banner.webp       银狼头图（也是分享图 og:image）
 └── posts/
-    ├── epilogue-ch1.html 文章：Epilogue Chap.1 旅程的开始
-    └── c-templates.html  文章：常用的C语言模板
+    └── epilogue-ch1.html 文章：Epilogue Chap.1 旅程的开始
 ```
 
 ## 如何添加新文章
 
-1. 复制 `posts/c-templates.html` 为 `posts/你的文章.html`，修改标题和正文（文章页在 `posts/` 下，样式和图标路径用 `../` 开头）。
+1. 复制 `posts/epilogue-ch1.html` 为 `posts/你的文章.html`，修改标题和正文（文章页在 `posts/` 下，样式和图标路径用 `../` 开头）。
 2. 在 `posts.html` 的文章列表里复制整个 `<li>` 块，修改日期、标题链接和简介。
 3. 如需在首页展示，在 `index.html` 的「最新文章」里同样加一条。
 4. 推送到 `main` 分支，GitHub Pages 会自动更新。
