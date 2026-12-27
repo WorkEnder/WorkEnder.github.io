@@ -11,6 +11,8 @@ WorkEnder 的小站，纯静态 HTML / CSS，托管在 GitHub Pages，自定义�
 .
 ├── index.html            首页
 ├── posts.html            文章列表
+├── 2048.html             网页 2048 小游戏
+├── 2048.js               2048 游戏逻辑
 ├── 404.html              404 页面（GitHub Pages 自动使用）
 ├── style.css             全站样式
 ├── CNAME                 自定义域名
