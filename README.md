@@ -1,6 +1,6 @@
-# agwolf.top
+# WorkEnder · agwolf.top
 
-AGWOLF 的小站，纯静态 HTML / CSS，托管在 GitHub Pages，自定义域名为 [agwolf.top](https://agwolf.top)。
+WorkEnder 的小站，纯静态 HTML / CSS，托管在 GitHub Pages，自定义域名为 [agwolf.top](https://agwolf.top)。
 
 - 布局参考 [Legacy Update](https://legacyupdate.net/)：左侧边栏导航 + 右侧主内容
 - 银狼（Silver Wolf，《崩坏：星穹铁道》）主题，首页一张头图
@@ -14,10 +14,11 @@ AGWOLF 的小站，纯静态 HTML / CSS，托管在 GitHub Pages，自定义域�
 ├── 404.html              404 页面（GitHub Pages 自动使用）
 ├── style.css             全站样式
 ├── CNAME                 自定义域名
+├── favicon.ico           浏览器标签页图标
 ├── image/
-│   ├── banner.webp       银狼头图（也是分享图 og:image）
-│   └── favicon.svg       图标
+│   └── banner.webp       银狼头图（也是分享图 og:image）
 └── posts/
+    ├── epilogue-ch1.html 文章：Epilogue Chap.1 旅程的开始
     └── c-templates.html  文章：常用的C语言模板
 ```
 

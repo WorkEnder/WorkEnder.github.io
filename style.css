@@ -1,4 +1,4 @@
-/* AGWOLF — 简洁版，参考 Legacy Update 的经典 Windows Update 双栏布局 */
+/* WorkEnder · agwolf.top — 简洁版，参考 Legacy Update 的经典 Windows Update 双栏布局 */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -146,6 +146,7 @@ img { max-width: 100%; }
 .article-body ul,
 .article-body ol { margin: 0 0 12px 22px; }
 .article-body li { margin-bottom: 4px; }
+.article-body.story p { text-indent: 2em; }
 
 .article-body pre {
   margin: 10px 0 18px;
