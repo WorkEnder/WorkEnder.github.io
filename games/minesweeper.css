@@ -281,6 +281,12 @@ body.ms-active .footer {
   background-position: 26% 50%;
   background-size: 66% 66%;
 }
+/* 多面旗时旗子更靠左、略缩小，露出颜色并给右下角数字让位 */
+.ms-cell.flag.multi-flag,
+.ms-cell.flag-neg.multi-flag {
+  background-position: 2% 50%;
+  background-size: 58% 58%;
+}
 .ms-cell.mine {
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cg%20stroke='black'%20stroke-width='2.4'%20stroke-linecap='round'%3E%3Cline%20x1='12'%20y1='2'%20x2='12'%20y2='22'/%3E%3Cline%20x1='2'%20y1='12'%20x2='22'%20y2='12'/%3E%3Cline%20x1='4.9'%20y1='4.9'%20x2='19.1'%20y2='19.1'/%3E%3Cline%20x1='19.1'%20y1='4.9'%20x2='4.9'%20y2='19.1'/%3E%3C/g%3E%3Ccircle%20cx='12'%20cy='12'%20r='6.2'%20fill='black'/%3E%3Ccircle%20cx='9.8'%20cy='9.8'%20r='1.6'%20fill='white'/%3E%3C/svg%3E");
 }
