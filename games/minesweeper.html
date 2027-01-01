@@ -73,33 +73,32 @@
 
         <!-- 经典扫雷窗口：开始后显示在主内容区，侧边栏保留 -->
         <div class="ms-stage" id="msStage" hidden>
-          <div class="ms-window">
-            <div class="ms-topbar">
-              <a class="ms-back" id="msBack" href="../games.html">← 返回</a>
-              <div class="ms-stats">
+          <div class="ms-stage-inner">
+            <a class="ms-back" id="msBack" href="../games.html">← 返回</a>
+            <div class="ms-window">
+              <div class="ms-topbar">
                 <span class="ms-lcd" id="msMineCount" title="剩余雷数" aria-label="剩余雷数">099</span>
                 <button class="ms-face" id="msFace" type="button" title="重新开始" aria-label="重新开始">
                   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#ffd93b" stroke="#1b1b1b" stroke-width="2"/><circle cx="11" cy="12.5" r="1.8" fill="#1b1b1b"/><circle cx="21" cy="12.5" r="1.8" fill="#1b1b1b"/><path d="M9.5 19.5c1.6 3.2 4 4.8 6.5 4.8s4.9-1.6 6.5-4.8" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/></svg>
                 </button>
-                <span class="ms-lcd" id="msTime" title="时间（秒）" aria-label="时间（秒）">000</span>
+                <div class="ms-topbar-right">
+                  <button class="ms-flag-btn" id="msFlagToggle" type="button" hidden title="点击切换标记模式">正旗</button>
+                  <span class="ms-lcd" id="msTime" title="时间（秒）" aria-label="时间（秒）">000</span>
+                </div>
               </div>
-              <div class="ms-flag-toggle" id="msFlagToggle" hidden role="group" aria-label="旗子类型">
-                <button class="ms-flag-btn" id="msFlagPos" type="button" title="正雷旗（红色）">正旗</button>
-                <button class="ms-flag-btn" id="msFlagNeg" type="button" title="负雷旗（蓝色）">负旗</button>
-              </div>
-            </div>
 
-            <div class="ms-board-wrap" id="msBoardWrap">
-              <div class="ms-board" id="msBoard" role="grid" aria-label="扫雷棋盘"></div>
-              <div class="ms-overlay" id="msOverlay" hidden>
-                <div class="ms-dialog" role="alertdialog" aria-labelledby="msResultText">
-                  <p class="ms-emoji" id="msResultEmoji" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd93b" stroke="#1b1b1b" stroke-width="2"/><circle cx="11" cy="12.5" r="1.8" fill="#1b1b1b"/><circle cx="21" cy="12.5" r="1.8" fill="#1b1b1b"/><path d="M9.5 19.5c1.6 3.2 4 4.8 6.5 4.8s4.9-1.6 6.5-4.8" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/></svg>
-                  </p>
-                  <p class="ms-result-text" id="msResultText"></p>
-                  <div class="ms-dialog-btns">
-                    <button class="ms-dialog-btn ms-dialog-btn-primary" id="msAgain" type="button">再来一局</button>
-                    <button class="ms-dialog-btn" id="msQuit" type="button">返回</button>
+              <div class="ms-board-wrap" id="msBoardWrap">
+                <div class="ms-board" id="msBoard" role="grid" aria-label="扫雷棋盘"></div>
+                <div class="ms-overlay" id="msOverlay" hidden>
+                  <div class="ms-dialog" role="alertdialog" aria-labelledby="msResultText">
+                    <p class="ms-emoji" id="msResultEmoji" aria-hidden="true">
+                      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd93b" stroke="#1b1b1b" stroke-width="2"/><circle cx="11" cy="12.5" r="1.8" fill="#1b1b1b"/><circle cx="21" cy="12.5" r="1.8" fill="#1b1b1b"/><path d="M9.5 19.5c1.6 3.2 4 4.8 6.5 4.8s4.9-1.6 6.5-4.8" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/></svg>
+                    </p>
+                    <p class="ms-result-text" id="msResultText"></p>
+                    <div class="ms-dialog-btns">
+                      <button class="ms-dialog-btn ms-dialog-btn-primary" id="msAgain" type="button">再来一局</button>
+                      <button class="ms-dialog-btn" id="msQuit" type="button">返回</button>
+                    </div>
                   </div>
                 </div>
               </div>

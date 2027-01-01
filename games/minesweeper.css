@@ -108,6 +108,14 @@ body.ms-active .footer {
   font-family: Tahoma, Verdana, "Microsoft YaHei", sans-serif;
 }
 
+.ms-stage-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
+
 .ms-window {
   position: relative;
   width: fit-content;
@@ -121,13 +129,12 @@ body.ms-active .footer {
   box-sizing: border-box;
 }
 
-/* 窗口内顶栏：← 返回 / 雷数 / 笑脸 / 时间 */
+/* 窗口内顶栏：雷数 LCD / 笑脸 / 标记模式按钮 / 时间 */
 .ms-topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   min-height: 50px;
   margin-bottom: 8px;
   padding: 6px 10px;
@@ -136,44 +143,37 @@ body.ms-active .footer {
   border-color: #808080 #ffffff #ffffff #808080;
   box-sizing: border-box;
 }
+.ms-topbar > .ms-lcd { justify-self: start; }
+.ms-topbar > .ms-face { justify-self: center; }
+.ms-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
 .ms-back {
+  margin-bottom: 6px;
   font-size: 0.86rem;
   color: #1a3fb5;
   text-decoration: underline;
   white-space: nowrap;
 }
 .ms-back:hover { color: #5b3bd6; }
-.ms-stats {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex: 1;
-  flex-wrap: wrap;
-}
-.ms-flag-toggle {
-  display: inline-flex;
-  flex: none;
-  gap: 4px;
-}
 .ms-flag-btn {
   padding: 4px 8px;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
+  color: #c00000;
   cursor: pointer;
-  background: #d4d0c8;
-  border: 2px outset #ffffff;
-  border-color: #ffffff #808080 #808080 #ffffff;
-  box-sizing: border-box;
-}
-.ms-flag-btn.active {
   background: #ffffff;
-  border-style: inset;
-  box-shadow: 0 0 0 1px #666666 inset;
+  border: 2px inset #ffffff;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
-#msFlagPos { color: #c00000; }
-#msFlagNeg { color: #1f5fd0; }
+.ms-flag-btn.neg-mode { color: #1f5fd0; }
+.ms-flag-btn:hover { filter: brightness(0.96); }
 .ms-lcd {
   display: inline-block;
   min-width: 56px;
@@ -383,7 +383,6 @@ body.ms-active .footer {
 @media (max-width: 720px) {
   .ms-window { padding: 4px; border-width: 2px; }
   .ms-topbar { min-height: 42px; padding: 4px 6px; gap: 6px; margin-bottom: 6px; }
-  .ms-stats { gap: 6px; }
   .ms-lcd { min-width: 46px; padding: 1px 4px; font-size: 1.05rem; letter-spacing: 1px; }
   .ms-face { width: 34px; height: 32px; }
   .ms-face svg { width: 24px; height: 22px; }

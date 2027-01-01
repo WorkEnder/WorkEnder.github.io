@@ -23,8 +23,6 @@
   var startBtn = document.getElementById('msStart');
   var boardWrapEl = document.getElementById('msBoardWrap');
   var flagToggleEl = document.getElementById('msFlagToggle');
-  var flagPosBtn = document.getElementById('msFlagPos');
-  var flagNegBtn = document.getElementById('msFlagNeg');
 
   if (!boardEl || !stageEl) return;
 
@@ -42,6 +40,7 @@
     revealedCount: 0,
     seconds: 0,
     timerId: null,
+    gibbleId: null,
     totalMines: DEFAULT_MINES,
     mineCells: 0,
     hitCount: 0,
@@ -137,8 +136,11 @@
   function updateFlagTypeUI() {
     if (!flagToggleEl) return;
     flagToggleEl.hidden = !hasNegativeOptions(state.options);
-    if (flagPosBtn) flagPosBtn.classList.toggle('active', state.flagType !== 'neg');
-    if (flagNegBtn) flagNegBtn.classList.toggle('active', state.flagType === 'neg');
+    var neg = state.flagType === 'neg';
+    flagToggleEl.textContent = neg ? '负旗' : '正旗';
+    flagToggleEl.classList.toggle('neg-mode', neg);
+    flagToggleEl.title = '点击切换标记模式（当前：' + (neg ? '负旗' : '正旗') + '）';
+    flagToggleEl.setAttribute('aria-label', '标记模式：' + (neg ? '负旗' : '正旗') + '，点击切换');
   }
 
   function pickTotalMines(opts) {
@@ -241,6 +243,10 @@
       window.clearInterval(state.timerId);
       state.timerId = null;
     }
+    if (state.gibbleId !== null) {
+      window.clearInterval(state.gibbleId);
+      state.gibbleId = null;
+    }
   }
 
   function startTimer() {
@@ -249,6 +255,15 @@
       if (state.seconds < 999) state.seconds += 1;
       updateCounters();
     }, 1000);
+  }
+
+  // 未知雷数时，剩余雷数显示为乱码并每 0.25 秒刷新一次（独立于计时器）
+  function startGibble() {
+    if (!state.options.unknown || state.gibbleId !== null) return;
+    state.gibbleId = window.setInterval(function () {
+      if (state.over) return;
+      mineEl.textContent = gibberish();
+    }, 250);
   }
 
   function newGame() {
@@ -290,6 +305,7 @@
     if (faceEl) faceEl.innerHTML = FACE_SMILE;
     updateFlagTypeUI();
     renderBoard();
+    startGibble();
   }
 
   /* ---------- 布雷（首点 3×3 安全；多雷 / 负雷只改变雷格数值） ---------- */
@@ -570,18 +586,11 @@
 
   /* ---------- 事件 ---------- */
   if (startBtn) startBtn.addEventListener('click', startGame);
-  if (flagPosBtn) {
-    flagPosBtn.addEventListener('click', function () {
-      state.flagType = 'pos';
+  if (flagToggleEl) {
+    flagToggleEl.addEventListener('click', function () {
+      if (!hasNegativeOptions(state.options)) return;
+      state.flagType = state.flagType === 'neg' ? 'pos' : 'neg';
       updateFlagTypeUI();
-    });
-  }
-  if (flagNegBtn) {
-    flagNegBtn.addEventListener('click', function () {
-      if (state.maxNegFlags > 0) {
-        state.flagType = 'neg';
-        updateFlagTypeUI();
-      }
     });
   }
   if (backEl) {
