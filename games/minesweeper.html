@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>扫雷 - WorkEnder</title>
+  <meta name="description" content="经典 16 × 30 扫雷，99 颗雷。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="扫雷 - WorkEnder">
+  <meta property="og:description" content="经典 16 × 30 扫雷，99 颗雷。">
+  <meta property="og:url" content="https://agwolf.top/games/minesweeper.html">
+  <meta property="og:image" content="https://agwolf.top/image/banner.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="minesweeper.css">
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <a class="logo" href="../index.html">
+        <span class="logo-text">WorkEnder</span>
+      </a>
+      <nav class="side-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../posts.html">文章</a></li>
+          <li><a href="../games.html" class="active" aria-current="page">游戏</a></li>
+        </ul>
+      </nav>
+      <div class="side-section">
+        <h2>Links</h2>
+        <ul class="side-links">
+          <li><a href="https://github.com/WorkEnder" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </div>
+      <p class="side-foot">agwolf.top</p>
+    </aside>
+
+    <div class="content">
+      <main id="main">
+        <div class="ms-pre">
+          <h1 class="page-title">扫雷</h1>
+          <p class="ms-intro">经典扫雷，只有 <strong>16 × 30</strong> 一种模式（默认 99 颗雷）。左键翻开方块，右键插旗（多雷格可多次右键插多面旗）；数字表示周围 8 格中的雷数之和。手机上长按插旗、左右滑动棋盘。</p>
+
+          <div class="ms-start-panel">
+            <ul class="ms-mode-list">
+              <li><span class="k">模式</span><strong>16 × 30</strong></li>
+              <li><span class="k">雷数</span><strong id="msMineInfo">99</strong></li>
+            </ul>
+            <button class="ms-start-btn" id="msStart" type="button">开始游戏</button>
+          </div>
+
+          <div class="ms-options" role="group" aria-label="规则选项">
+            <div class="ms-opt-row">
+              <span class="ms-opt-label">多雷</span>
+              <label><input type="checkbox" id="optM2"> 允许出现二雷</label>
+              <label><input type="checkbox" id="optM3"> 允许出现三雷同格</label>
+            </div>
+            <div class="ms-opt-row">
+              <span class="ms-opt-label">负雷</span>
+              <label><input type="checkbox" id="optN1"> 允许出现负一雷</label>
+              <label><input type="checkbox" id="optN2"> 允许出现负二雷</label>
+              <label><input type="checkbox" id="optN3"> 允许出现负三雷同格</label>
+            </div>
+            <div class="ms-opt-row">
+              <label><input type="checkbox" id="optUnknown"> 未知雷数</label>
+              <span class="ms-opt-desc">雷数变为 [90, 109] 间的随机数，剩余雷数显示为乱码</span>
+            </div>
+            <p class="ms-opt-note">踩雷不会立刻结束：踩到的格子会标成纯红色，翻开全部非雷格后才结算——没踩过雷为胜利，踩过雷则显示失败。多雷 / 负雷表示一个格子可以放多颗雷（周围数字随之增大或扣减）；剩余雷数按“有雷的格子数”计算。同一格可多次插旗（右键循环，手机长按多次），右下角数字表示旗数；选了负雷后，上方可切换红/蓝旗（红=正雷，蓝=负雷）。周围雷数正负抵消成 0 时，会显示为灰色 0，不会自动展开。</p>
+          </div>
+        </div>
+
+        <!-- 经典扫雷窗口：开始后显示在主内容区，侧边栏保留 -->
+        <div class="ms-stage" id="msStage" hidden>
+          <div class="ms-window">
+            <div class="ms-topbar">
+              <a class="ms-back" id="msBack" href="../games.html">← 返回</a>
+              <div class="ms-stats">
+                <span class="ms-lcd" id="msMineCount" title="剩余雷数" aria-label="剩余雷数">099</span>
+                <button class="ms-face" id="msFace" type="button" title="重新开始" aria-label="重新开始">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#ffd93b" stroke="#1b1b1b" stroke-width="2"/><circle cx="11" cy="12.5" r="1.8" fill="#1b1b1b"/><circle cx="21" cy="12.5" r="1.8" fill="#1b1b1b"/><path d="M9.5 19.5c1.6 3.2 4 4.8 6.5 4.8s4.9-1.6 6.5-4.8" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <span class="ms-lcd" id="msTime" title="时间（秒）" aria-label="时间（秒）">000</span>
+              </div>
+              <div class="ms-flag-toggle" id="msFlagToggle" hidden role="group" aria-label="旗子类型">
+                <button class="ms-flag-btn" id="msFlagPos" type="button" title="正雷旗（红色）">正旗</button>
+                <button class="ms-flag-btn" id="msFlagNeg" type="button" title="负雷旗（蓝色）">负旗</button>
+              </div>
+            </div>
+
+            <div class="ms-board-wrap" id="msBoardWrap">
+              <div class="ms-board" id="msBoard" role="grid" aria-label="扫雷棋盘"></div>
+              <div class="ms-overlay" id="msOverlay" hidden>
+                <div class="ms-dialog" role="alertdialog" aria-labelledby="msResultText">
+                  <p class="ms-emoji" id="msResultEmoji" aria-hidden="true">
+                    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffd93b" stroke="#1b1b1b" stroke-width="2"/><circle cx="11" cy="12.5" r="1.8" fill="#1b1b1b"/><circle cx="21" cy="12.5" r="1.8" fill="#1b1b1b"/><path d="M9.5 19.5c1.6 3.2 4 4.8 6.5 4.8s4.9-1.6 6.5-4.8" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/></svg>
+                  </p>
+                  <p class="ms-result-text" id="msResultText"></p>
+                  <div class="ms-dialog-btns">
+                    <button class="ms-dialog-btn ms-dialog-btn-primary" id="msAgain" type="button">再来一局</button>
+                    <button class="ms-dialog-btn" id="msQuit" type="button">返回</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="footer">
+        <p>© 2026 WorkEnder · agwolf.top · Powered by GitHub Pages</p>
+        <p>本站与米哈游 / HoYoverse 无关，相关图片版权归其权利人所有。</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="minesweeper.js"></script>
+</body>
+</html>

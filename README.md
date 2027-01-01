@@ -11,12 +11,17 @@ WorkEnder 的小站，纯静态 HTML / CSS，托管在 GitHub Pages，自定义�
 .
 ├── index.html            首页
 ├── posts.html            文章列表
+├── games.html            游戏列表
 ├── 404.html              404 页面（GitHub Pages 自动使用）
 ├── style.css             全站样式
 ├── CNAME                 自定义域名
 ├── favicon.ico           浏览器标签页图标
 ├── image/
 │   └── banner.webp       银狼头图（也是分享图 og:image）
+├── games/
+│   ├── minesweeper.html  扫雷（16 × 30 · 99 雷）
+│   ├── minesweeper.css   扫雷样式
+│   └── minesweeper.js    扫雷逻辑
 └── posts/
     └── epilogue-ch1.html 文章：Epilogue Chap.1 旅程的开始
 ```
