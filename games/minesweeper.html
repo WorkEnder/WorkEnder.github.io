@@ -54,20 +54,20 @@
           <div class="ms-options" role="group" aria-label="规则选项">
             <div class="ms-opt-row">
               <span class="ms-opt-label">多雷</span>
-              <label><input type="checkbox" id="optM2"> 允许出现二雷</label>
-              <label><input type="checkbox" id="optM3"> 允许出现三雷同格</label>
+              <label><input type="checkbox" id="optM2"> 二雷同格</label>
+              <label><input type="checkbox" id="optM3"> 三雷同格</label>
             </div>
             <div class="ms-opt-row">
               <span class="ms-opt-label">负雷</span>
-              <label><input type="checkbox" id="optN1"> 允许出现负一雷</label>
-              <label><input type="checkbox" id="optN2"> 允许出现负二雷</label>
-              <label><input type="checkbox" id="optN3"> 允许出现负三雷同格</label>
+              <label><input type="checkbox" id="optN1"> 负一雷同格</label>
+              <label><input type="checkbox" id="optN2"> 负二雷同格</label>
+              <label><input type="checkbox" id="optN3"> 负三雷同格</label>
             </div>
             <div class="ms-opt-row">
               <label><input type="checkbox" id="optUnknown"> 未知雷数</label>
               <span class="ms-opt-desc">雷数变为 [90, 109] 间的随机数，剩余雷数显示为乱码</span>
             </div>
-            <p class="ms-opt-note">踩雷不会立刻结束：踩到的格子会标成纯红色，翻开全部非雷格后才结算——没踩过雷为胜利，踩过雷则显示失败。多雷 / 负雷表示一个格子可以放多颗雷（周围数字随之增大或扣减）；剩余雷数按“有雷的格子数”计算。同一格可多次插旗（右键循环，手机长按多次），右下角数字表示旗数；选了负雷后，上方可切换红/蓝旗（红=正雷，蓝=负雷）。周围雷数正负抵消成 0 时，会显示为灰色 0，不会自动展开。</p>
+            <p class="ms-opt-note">踩雷标红但不立即结束，翻完所有非雷格才结算。多雷 / 负雷表示一格可含多颗雷；剩余雷数按有雷的格子数算。右键（手机长按）可重复插旗，右下角为旗数；选负雷后上方可切换红 / 蓝旗。正负抵消的 0 显示灰色、不自动展开。</p>
           </div>
         </div>
 
