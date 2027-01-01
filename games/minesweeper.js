@@ -185,6 +185,8 @@
 
   function clueClass(n) {
     if (n >= 1 && n <= 8) return ' n' + n;
+    // 个位数的 9 用普通字号（仅保留颜色区分）；两位数/负数才需要缩小
+    if (n === 9) return ' big';
     return ' wide' + (n < 0 ? ' neg' : ' big');
   }
 
