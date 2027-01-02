@@ -41,7 +41,7 @@
       <main id="main">
         <div class="ms-pre">
           <h1 class="page-title">扫雷</h1>
-          <p class="ms-intro">经典扫雷，只有 <strong>16 × 30</strong> 一种模式（默认 99 颗雷）。左键翻开方块，右键插旗（多雷格可多次右键插多面旗）；数字表示周围 8 格中的雷数之和。手机上长按插旗、左右滑动棋盘。</p>
+          <p class="ms-intro">经典扫雷，只有 <strong>16 × 30</strong> 一种模式（默认 99 颗雷）。左键翻开方块，右键插旗（多雷格可多次右键插多面旗）；默认数字表示周围 8 格中的雷数之和，勾选「连续」后改为周围连续雷的段数 / 最长段长度。手机上长按插旗、左右滑动棋盘。</p>
 
           <div class="ms-start-panel">
             <ul class="ms-mode-list">
@@ -64,10 +64,15 @@
               <label><input type="checkbox" id="optN3"> 负三雷同格</label>
             </div>
             <div class="ms-opt-row">
+              <span class="ms-opt-label">连续</span>
+              <label><input type="checkbox" id="optSegCount"> 显示周围连续雷的段数</label>
+              <label><input type="checkbox" id="optSegLongest"> 显示最长段长度</label>
+            </div>
+            <div class="ms-opt-row">
               <label><input type="checkbox" id="optUnknown"> 未知雷数</label>
               <span class="ms-opt-desc">雷数变为 [90, 109] 间的随机数，剩余雷数显示为乱码</span>
             </div>
-            <p class="ms-opt-note">踩雷标红但不立即结束，翻完所有非雷格才结算。多雷 / 负雷表示一格可含多颗雷；剩余雷数按有雷的格子数算。右键（手机长按）可重复插旗，右下角为旗数；选负雷后上方可切换红 / 蓝旗。正负抵消的 0 显示灰色、不自动展开。</p>
+            <p class="ms-opt-note">踩雷标红但不立即结束，翻完所有非雷格才结算。多雷 / 负雷表示一格可含多颗雷；剩余雷数按有雷的格子数算。右键（手机长按）可重复插旗，右下角为旗数；选负雷后上方可切换红 / 蓝旗。正负抵消的 0 显示灰色、不自动展开。勾选连续后，数字改为周围连续雷的段数（紫色）/ 最长段长度（周围 8 格环形计数，首尾相连）；同时勾选时大数字为最长段长度，右下角紫色小字为段数；多雷 / 负雷不生效。</p>
           </div>
         </div>
 

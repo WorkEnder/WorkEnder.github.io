@@ -48,9 +48,9 @@
     flagType: 'pos',
     maxPosFlags: 1,
     maxNegFlags: 0,
-    options: { m2: false, m3: false, n1: false, n2: false, n3: false, unknown: false }
+    options: { m2: false, m3: false, n1: false, n2: false, n3: false, unknown: false, segCount: false, segLongest: false }
   };
-  var chosenOptions = { m2: false, m3: false, n1: false, n2: false, n3: false, unknown: false };
+  var chosenOptions = { m2: false, m3: false, n1: false, n2: false, n3: false, unknown: false, segCount: false, segLongest: false };
   var longPressTimer = null;
   var longPressFired = false;
   var touchState = null;
@@ -81,7 +81,9 @@
       n1: readChecked('optN1'),
       n2: readChecked('optN2'),
       n3: readChecked('optN3'),
-      unknown: readChecked('optUnknown')
+      unknown: readChecked('optUnknown'),
+      segCount: readChecked('optSegCount'),
+      segLongest: readChecked('optSegLongest')
     };
   }
   function updateMineInfo() {
@@ -95,11 +97,36 @@
       var el = document.getElementById(ids[i]);
       if (el) el.addEventListener('change', updateMineInfo);
     }
+    var segIds = ['optSegCount', 'optSegLongest'];
+    for (var j = 0; j < segIds.length; j++) {
+      var segEl = document.getElementById(segIds[j]);
+      if (segEl) segEl.addEventListener('change', syncSegOptions);
+    }
+    syncSegOptions();
     updateMineInfo();
   })();
 
+  // 连续选项生效时，多雷 / 负雷直接禁用并自动取消勾选
+  function syncSegOptions() {
+    var seg = readChecked('optSegCount') || readChecked('optSegLongest');
+    var ids = ['optM2', 'optM3', 'optN1', 'optN2', 'optN3'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el) continue;
+      if (seg) el.checked = false;
+      el.disabled = seg;
+      var label = el.closest ? el.closest('label') : null;
+      if (label) label.classList.toggle('opt-off', seg);
+      var row = el.closest ? el.closest('.ms-opt-row') : null;
+      if (row) {
+        var rowLabel = row.querySelector('.ms-opt-label');
+        if (rowLabel) rowLabel.classList.toggle('opt-off', seg);
+      }
+    }
+  }
+
   function isSimple(opts) {
-    return !(opts.m2 || opts.m3 || opts.n1 || opts.n2 || opts.n3);
+    return !(opts.m2 || opts.m3 || opts.n1 || opts.n2 || opts.n3 || opts.segCount || opts.segLongest);
   }
 
   function computeMaxPosFlags(opts) {
@@ -169,7 +196,7 @@
     for (var rr = 0; rr < ROWS; rr++) {
       var row = [];
       for (var cc = 0; cc < COLS; cc++) {
-        row.push({ mine: 0, revealed: false, flagCount: 0, flagType: null, hit: false, adj: 0, hasAdjMine: false });
+        row.push({ mine: 0, revealed: false, flagCount: 0, flagType: null, hit: false, adj: 0, segLen: 0, hasAdjMine: false });
       }
       grid.push(row);
     }
@@ -193,6 +220,9 @@
   }
 
   function renderBoard() {
+    var segCount = !!state.options.segCount;
+    var segLongest = !!state.options.segLongest;
+    var segBoth = segCount && segLongest;
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         var cell = grid[r][c];
@@ -200,14 +230,25 @@
         var cls = 'ms-cell';
         var text = '';
         var badge = '';
+        var segSub = '';
 
         if (cell.hit) {
           cls += ' mine hit';
         } else if (cell.revealed) {
           cls += ' revealed';
           if (cell.adj !== 0) {
-            cls += clueClass(cell.adj);
-            text = String(cell.adj);
+            if (segBoth) {
+              // 大数字 = 最长段长度（常规颜色），右下角紫色小字 = 段数
+              cls += ' seg-both' + clueClass(cell.segLen);
+              text = String(cell.segLen);
+              segSub = String(cell.adj);
+            } else if (segCount) {
+              cls += ' seg-count';
+              text = String(cell.adj);
+            } else {
+              cls += clueClass(cell.adj);
+              text = String(cell.adj);
+            }
           } else if (cell.hasAdjMine) {
             cls += ' zero';
             text = '0';
@@ -233,6 +274,8 @@
         if (el.textContent !== text) el.textContent = text;
         if (badge) el.dataset.flagCount = badge;
         else if (el.hasAttribute('data-flag-count')) el.removeAttribute('data-flag-count');
+        if (segSub) el.dataset.segCount = segSub;
+        else if (el.hasAttribute('data-seg-count')) el.removeAttribute('data-seg-count');
       }
     }
     updateCounters();
@@ -268,13 +311,16 @@
 
   function newGame() {
     stopTimer();
+    var segMode = !!(chosenOptions.segCount || chosenOptions.segLongest);
     state.options = {
-      m2: chosenOptions.m2,
-      m3: chosenOptions.m3,
-      n1: chosenOptions.n1,
-      n2: chosenOptions.n2,
-      n3: chosenOptions.n3,
-      unknown: chosenOptions.unknown
+      m2: segMode ? false : chosenOptions.m2,
+      m3: segMode ? false : chosenOptions.m3,
+      n1: segMode ? false : chosenOptions.n1,
+      n2: segMode ? false : chosenOptions.n2,
+      n3: segMode ? false : chosenOptions.n3,
+      unknown: chosenOptions.unknown,
+      segCount: chosenOptions.segCount,
+      segLongest: chosenOptions.segLongest
     };
     state.simple = isSimple(state.options);
     state.maxPosFlags = computeMaxPosFlags(state.options);
@@ -298,6 +344,7 @@
         grid[r][c].flagType = null;
         grid[r][c].hit = false;
         grid[r][c].adj = 0;
+        grid[r][c].segLen = 0;
         grid[r][c].hasAdjMine = false;
       }
     }
@@ -359,7 +406,58 @@
         grid[rr][cc].hasAdjMine = hasMine;
       }
     }
+
+    // 连续模式：周围 8 格按环形顺序（上→右上→右→右下→下→左下→左→左上）数连续雷段
+    if (state.options.segCount || state.options.segLongest) {
+      for (var sr2 = 0; sr2 < ROWS; sr2++) {
+        for (var sc2 = 0; sc2 < COLS; sc2++) {
+          var runs = ringRuns(sr2, sc2);
+          var cell2 = grid[sr2][sc2];
+          cell2.hasAdjMine = runs.count > 0;
+          cell2.segLen = runs.longest;
+          cell2.adj = state.options.segCount ? runs.count : runs.longest;
+        }
+      }
+    }
     state.placed = true;
+  }
+
+  // 环形相邻（首尾相连）的连续雷：返回 { count: 段数, longest: 最长段长度 }
+  function ringRuns(r, c) {
+    var dirs = [[-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1]];
+    var bits = [];
+    var i;
+    for (i = 0; i < 8; i++) {
+      var nr = r + dirs[i][0];
+      var nc = c + dirs[i][1];
+      bits.push(nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc].mine !== 0 ? 1 : 0);
+    }
+    var any = false;
+    var all = true;
+    for (i = 0; i < 8; i++) {
+      if (bits[i]) any = true;
+      else all = false;
+    }
+    if (!any) return { count: 0, longest: 0 };
+    if (all) return { count: 1, longest: 8 };
+    var start = bits.indexOf(0);
+    var count = 0;
+    var longest = 0;
+    var run = 0;
+    for (var k = 1; k <= 8; k++) {
+      if (bits[(start + k) % 8]) {
+        run += 1;
+        if (run > longest) longest = run;
+      } else if (run > 0) {
+        count += 1;
+        run = 0;
+      }
+    }
+    if (run > 0) {
+      count += 1;
+      if (run > longest) longest = run;
+    }
+    return { count: count, longest: longest };
   }
 
   function floodReveal(r0, c0) {
